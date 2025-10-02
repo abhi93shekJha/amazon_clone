@@ -1,0 +1,104 @@
+INFO:     Will watch for changes in these directories: ['/Users/abhishekjha/Documents/projects_0/hld_learning/amazon_clone']
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [86188] using StatReload
+INFO:     Started server process [86292]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:60130 - "GET /docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60198 - "POST /auth/verify_firebase_token HTTP/1.1" 401 Unauthorized
+WARNING:  StatReload detected changes in 'core/config.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [86292]
+INFO:     Started server process [88600]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  StatReload detected changes in 'firebase_auth_helper.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [88600]
+INFO:     Started server process [88607]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  StatReload detected changes in 'firebase_token_guide.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [88607]
+INFO:     Started server process [88611]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  StatReload detected changes in 'firebase_auth_helper.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [88611]
+INFO:     Started server process [88993]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  StatReload detected changes in 'main.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [88993]
+INFO:     Started server process [89004]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  StatReload detected changes in 'main.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [89004]
+INFO:     Started server process [89013]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:64155 - "POST /auth/verify_firebase_token HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:64834 - "POST /auth/verify_firebase_token HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:65368 - "POST /auth/verify_firebase_token HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:60464 - "GET /docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60464 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61094 - "GET /redoc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61094 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62093 - "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:62093 - "GET /cfb294d7f6536ffa8d42.worker.js.map HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:62259 - "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:62361 - "GET /docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62361 - "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:62361 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62456 - "POST /auth/verify_firebase_token HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:50361 - "POST /auth/verify_firebase_token HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:51188 - "POST /auth/verify_firebase_token HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:51737 - "GET /docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51737 - "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:51737 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51850 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:51901 - "GET /docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51901 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51973 - "GET /docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51995 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52085 - "GET /docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52085 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52307 - "POST /auth/verify_firebase_token HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:53202 - "POST /auth/verify_firebase_token HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:56066 - "POST /auth/verify_firebase_token HTTP/1.1" 401 Unauthorized
+WARNING:  StatReload detected changes in 'main.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [89013]
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x00000001e39b1ec0 (most recent call first):
+  <no Python frame>
+WARNING:  StatReload detected changes in 'main.py'. Reloading...
+Fatal Python error: init_sys_streams: can't initialize sys standard streams
+Python runtime state: core initialized
+OSError: [Errno 9] Bad file descriptor
+
+Current thread 0x00000001e39b1ec0 (most recent call first):
+  <no Python frame>
+INFO:     Stopping reloader process [86188]
