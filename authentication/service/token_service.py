@@ -4,6 +4,7 @@ from jose.utils import base64url_decode
 from core.config import Settings
 import time
 from core import security
+from core.jwks_service import jwks_service
 from authentication.repo import user_repo
 
 # simple async cache
@@ -14,17 +15,8 @@ settings = Settings()
 
 async def get_jwks(force_refresh: bool = False):
     """Fetch JWKS (JSON Web Key Set), with optional forced refresh."""
-    now = time.time()
-    if (
-        force_refresh
-        or JWKS_CACHE["keys"] is None
-        or (now - JWKS_CACHE["fetched_at"]) > JWKS_CACHE["ttl"]
-    ):
-        async with httpx.AsyncClient(timeout=5.0) as client:
-            resp = await client.get(settings.FIREBASE_JWKS_URL)
-            JWKS_CACHE["keys"] = resp.json().get("keys", [])
-            JWKS_CACHE["fetched_at"] = now
-    return JWKS_CACHE["keys"]
+    # This is now delegated to jwks_service for external JWKS
+    return await jwks_service.get_external_jwks(settings.FIREBASE_JWKS_URL, force_refresh)
 
 
 def _try_decode(fb_id_token: str, jwks: list) -> dict | None:
@@ -53,33 +45,52 @@ def _try_decode(fb_id_token: str, jwks: list) -> dict | None:
 
 async def verify_firebase(fb_id_token: str) -> dict:
     """Verify Firebase ID token with caching and fallback refresh."""
-    # first try with cached keys
-    jwks = await get_jwks()     # jwks = json web key set, set of public keys
-    claims = _try_decode(fb_id_token, jwks)
-    if claims:
-        return claims
+    # Use the new JWKS service for Firebase token verification
+    try:
+        return await jwks_service.verify_token_with_external_jwks(
+            token=fb_id_token,
+            jwks_url=settings.FIREBASE_JWKS_URL,
+            audience=settings.FIREBASE_PROJECT_ID,
+            issuer=f"https://securetoken.google.com/{settings.FIREBASE_PROJECT_ID}"
+        )
+    except Exception as e:
+        raise ValueError(f"Invalid Firebase id token: {str(e)}")
 
-    # fallback: force refresh keys and try again
-    jwks = await get_jwks(force_refresh=True)
-    claims = _try_decode(fb_id_token, jwks)
-    if claims:
-        return claims
 
-    raise ValueError("Invalid Firebase id token")
+async def verify_local_token(token: str) -> dict:
+    """
+    Verify JWT tokens issued by our own service using RS256.
+    
+    Args:
+        token: JWT token to verify
+        
+    Returns:
+        Decoded token claims
+        
+    Raises:
+        ValueError: If token verification fails
+    """
+    if settings.APP_ALGO == "RS256":
+        # Use JWKS service for RS256 verification
+        return jwks_service.verify_token_with_local_jwks(token)
+    else:
+        # Fallback to the original security module for HS256
+        return security.decode_token(token)
 
 
 async def issue_tokens(user: dict):
+    """Issue access and refresh tokens for a user."""
     access = security.create_access_token(sub=user["id"], roles=user["roles"], tenant_id=user["tenant_id"])
     refresh_info = security.create_refresh_token(sub=user["id"])
     user_repo.save_refresh_token(user["id"], refresh_info["jti"], refresh_info["exp"])
     return {"access_token": access, "refresh_token": refresh_info["refresh_token"], "token_type": "bearer"}
 
 
-def refresh_tokens(refresh_token: str):
+async def refresh_tokens(refresh_token: str):
     """Refresh access and refresh tokens using valid refresh token."""
     try:
-        # Decode the refresh token
-        claims = security.decode_token(refresh_token)
+        # Decode the refresh token using our local verification
+        claims = await verify_local_token(refresh_token)
         jti = claims.get("jti")
         user_id = claims.get("sub")
         
@@ -117,3 +128,21 @@ def refresh_tokens(refresh_token: str):
         
     except Exception as e:
         raise ValueError(f"Token refresh failed: {str(e)}")
+
+
+def get_token_info() -> dict:
+    """
+    Get information about our token configuration.
+    
+    Returns:
+        Dictionary with token configuration details
+    """
+    return {
+        "algorithm": settings.APP_ALGO,
+        "issuer": settings.ISS,
+        "audience": settings.AUD,
+        "access_ttl": settings.ACCESS_TTL,
+        "refresh_ttl": settings.REFRESH_TTL,
+        "jwks_endpoint": "/.well-known/jwks.json" if settings.APP_ALGO == "RS256" else None,
+        "current_kid": security.get_current_kid() if settings.APP_ALGO == "RS256" else None
+    }
